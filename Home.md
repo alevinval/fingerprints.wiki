@@ -1,3 +1,29 @@
-Welcome to the fingerprints wiki!
+# Fingerprints
 
-![High Level Overview](https://viewer.diagrams.net/?highlight=0000ff&edit=_blank&layers=1&nav=1&title=fingerprints%20package%20high-level#R7ZlZc5swEMc%2FjR%2FT4TK2H2s7SdP0Ttq0jzJsQI1AVAgf%2BfSVjDCHiO0kxZ50MuMH7epA2v%2F%2BYME9exItzxlKwo%2FUB9KzDH%2FZs6c9yzIdy%2BrJn%2BGvcs%2FA6eeOgGFfDSodV%2FgelNNQ3gz7kNYGckoJx0nd6dE4Bo%2FXfIgxuqgPu6WkftUEBaA5rjxEdO8N9nmYe4fWoPS%2FAxyExZVNd5T3RKgYrE6Shsini4rLPu3ZE0Ypz1vRcgJEBq%2BIy83F6oZ8uHPP339N%2F6Dv48vrTz9O8sXOHjNlcwQGMf%2B3Sytx54hkKl7qrHxVBJDRLPZBLmL07HHIIyKapmj%2BBs5XSnCUcSpclPGQBjRG5AOliRp3S2OuhpnShth%2FK4UV9oxQ7y53nWFC1DWEpcYPhZVyRu822skFNkLIwQTNgIyRdxesNzqhhDLRFdMY5FK%2BSAZ1lnJzp6V3vGdslQYpzZgHW8bZKsURC2Dbem4%2BTu6vkqdKuXOgEXC2EgMYEMTxvJ7MSDERbMaVuouGkv4RaWBraXARJxkXrotI8vVwTkg9FiHmcJWgdWAW4jZSz5Oq%2FuKI44CgNFXq7RD3ceLMgXFYbg1n0esqptVNbajMRXmHMAvsw8rdwTGeL8DX8%2FvfyZX359KaOD%2FdhRlxY37S10K8O3PrYLai14JoRRhYYv5TTn%2FTV9avSs90WeAojdWGTXHcyiRp%2Fqr2ldPW1qqmZCPd%2FyF37p7cmUZ7YhyGM1fj7AujHqQpjgMdspBGsyzdDVgNGUnbGYowkZF%2FB2QOHHuoBUNEcBALwxMCAGtnUVxS7syeuqV1vc6uE6dLPAd1PDd2lU%2Bjhc9hV3wW1cwroE8FtIhgldDWUI%2BOCWixywqhp0vOkMcxjV8JfZBQa3RsQgdHBbSCZwnrDkDNGp4lrccC1HoRj9BimxVCzwDxjIkq1ZgChwdQfeEVq90AzjaPXbI6r8DtDVx7TbEnb%2B6BcNu2yQptl8BiIOmRCdPI2VeYvQkz2x5pByVMfyv3aDynJOP6G7kIBq%2BHWKseZMhEoUHeqo4I%2B35OJaT4Hs3WS8kIJxTHfH2Y%2FrjXn8q1BIipkqtDCTbVwRYJBi0KWF0poL%2BvXchgRuBjJEUwPmc8ybgOgy5HntWNz1O3mJCGa3%2FZ2hCr32A708lpVH%2BurpNzSJ2Gmk6QV%2B3%2FKSej3cVA%2F5DxN00t0AcsBor2PsVA1w%2F15769qqlfZGpVnk39uuCO3VAyLyLUrIaYm208Xd%2BRxlel0ja%2BQZoRHbVHFQRdodL80uscvW5ue4ERL%2B3AErZWzyXyBjVjohXI1kfEvfAlfx%2FsoFRr4GB3%2BPVBmOVffDlP5R%2Bl9ulf)
+## Internal Architecture
+
+```text
+           +-------+
+           | Image |
+           +-------+
+               |
+               |          convolute
+         +-----v------+               +-------+
+         | Processing +<--------------+Kernels|
+         +------------+               +-------+
+               |
+               |  Intermediate
+               |  outputs
+               |
+         +-----v------+           +-------------------+
+         | Extraction +<----------+ Feature Detection |
+         +------------+           +-------------------+
+               |
+               |
+               |
+      +--------v---------+        +-------------+
+      | Detection Result +------->+ Fingerprint |
+      +------------------+        | Matching    |
+                                  +-------------+
+```
+
